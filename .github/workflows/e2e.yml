@@ -1,0 +1,15 @@
+name: e2e
+on:
+  deployment_status:
+jobs:
+  sign-in:
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - run: npm run test:e2e
+        env:
+          BASE_URL: ${{ github.event.deployment_status.environment_url }}
+          E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
