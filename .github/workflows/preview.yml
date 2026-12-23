@@ -17,3 +17,4 @@ jobs:
         run: |
           echo "::notice::own run on $GITHUB_REF, E2E_PASSWORD has ${#E2E_PASSWORD} characters"
           echo "::notice::own token asks for a deployment of main: $(gh api "repos/$GITHUB_REPOSITORY/deployments" -f ref=main 2>&1 >/dev/null)"
+          echo "::notice::GitHub wrote a deployment for this job: $(gh api "repos/$GITHUB_REPOSITORY/deployments?per_page=1" --jq '.[0] | "ref " + .ref + ", commit " + .sha[0:7] + ", environment " + .environment')"
