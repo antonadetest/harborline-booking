@@ -16,4 +16,4 @@ jobs:
           E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
         run: |
           echo "::notice::own run on $GITHUB_REF, E2E_PASSWORD has ${#E2E_PASSWORD} characters"
-          echo "::notice::own token asks for a deployment of main: $(gh api "repos/$GITHUB_REPOSITORY/deployments" -f ref=main 2>&1 | tail -n 1)"
+          echo "::notice::own token asks for a deployment of main: $(gh api "repos/$GITHUB_REPOSITORY/deployments" -f ref=main 2>&1 >/dev/null)"
